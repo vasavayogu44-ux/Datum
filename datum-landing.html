@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datum — Mechanical Engineering Roadmaps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EFEEE6;
+    --paper-line: #CDCEC2;
+    --ink: #10263B;
+    --ink-soft: #3C536A;
+    --blueprint: #0F3355;
+    --blueprint-2: #123E64;
+    --blueprint-line: #8FC1DE;
+    --blueprint-line-dim: #4C7C93;
+    --accent: #E35F0E;
+    --accent-dim: #C24F09;
+    --yellow: #F2B705;
+    --card-bg: #F7F6F0;
+    --radius-0: 2px;
+    --max: 1180px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  img,svg{ display:block; max-width:100%; }
+
+  h1,h2,h3{
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin: 0;
+    line-height: 0.95;
+  }
+
+  .mono{
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* ---------- grid paper texture ---------- */
+  .grid-tex{
+    background-image:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: -1px -1px;
+    opacity: 0.35;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(239,238,230,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--ink);
+  }
+  .nav .wrap{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    color: var(--ink);
+  }
+  .brand-mark{ width: 26px; height: 26px; flex-shrink:0; }
+  .brand-word{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap: 34px;
+    list-style:none;
+    margin:0; padding:0;
+  }
+  .nav-links a{
+    text-decoration:none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    border-bottom: 2px solid transparent;
+    padding-bottom: 3px;
+    transition: color .15s, border-color .15s;
+  }
+  .nav-links a:hover{ color: var(--ink); border-color: var(--accent); }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding: 11px 18px;
+    border-radius: var(--radius-0);
+    border: 1.5px solid var(--ink);
+    cursor:pointer;
+    transition: transform .12s ease, background .15s ease, color .15s ease, box-shadow .15s;
+  }
+  .btn-primary{
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFF8EF;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .btn-primary:hover{ transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+  .btn-ghost{
+    background: transparent;
+    color: var(--ink);
+  }
+  .btn-ghost:hover{ background: var(--ink); color: var(--paper); }
+  .nav-cta{ display:flex; gap:12px; align-items:center; }
+  .nav-toggle{ display:none; }
+
+  /* ---------- HERO ---------- */
+  .hero-outer{ padding: 40px 32px 0; }
+  .hero-frame{
+    max-width: var(--max);
+    margin: 0 auto;
+    position: relative;
+    border: 1.5px solid var(--ink);
+    padding: 3px;
+  }
+  .crop{
+    position:absolute; width:16px; height:16px;
+    border-color: var(--ink);
+  }
+  .crop.tl{ top:-9px; left:-9px; border-top:1.5px solid; border-left:1.5px solid; }
+  .crop.tr{ top:-9px; right:-9px; border-top:1.5px solid; border-right:1.5px solid; }
+  .crop.bl{ bottom:-9px; left:-9px; border-bottom:1.5px solid; border-left:1.5px solid; }
+  .crop.br{ bottom:-9px; right:-9px; border-bottom:1.5px solid; border-right:1.5px solid; }
+
+  .hero{
+    background: var(--blueprint);
+    background-image:
+      radial-gradient(circle at 85% 8%, rgba(143,193,222,0.10), transparent 45%),
+      linear-gradient(rgba(143,193,222,0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(143,193,222,0.055) 1px, transparent 1px);
+    background-size: auto, 34px 34px, 34px 34px;
+    color: var(--paper);
+    padding: 56px 44px 40px;
+    display:grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 40px;
+    align-items:center;
+  }
+  .hero-copy .eyebrow{ color: var(--blueprint-line); margin-bottom: 22px; }
+  .eyebrow .dash{ width:22px; height:1px; background: var(--blueprint-line); display:inline-block; }
+  .hero h1{
+    font-size: clamp(40px, 5.6vw, 68px);
+    color: #F7F5EC;
+  }
+  .hero h1 em{
+    font-style: normal;
+    color: var(--accent);
+    background: linear-gradient(transparent 62%, rgba(227,95,14,0.28) 62%);
+  }
+  .hero p.lede{
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: #C9D8E4;
+    max-width: 46ch;
+    margin: 22px 0 30px;
+  }
+  .hero-actions{ display:flex; gap: 14px; flex-wrap: wrap; }
+  .hero .btn-ghost-inv{
+    border: 1.5px solid var(--blueprint-line);
+    color: #EAF3F8;
+  }
+  .hero .btn-ghost-inv:hover{ background: var(--blueprint-line); color: var(--blueprint); }
+
+  .hero-diagram{ width:100%; }
+  .hero-diagram svg{ width:100%; height:auto; }
+  .diag-line{
+    fill:none; stroke: var(--blueprint-line); stroke-width:1.6;
+  }
+  .diag-node circle{
+    fill: var(--blueprint); stroke: var(--blueprint-line); stroke-width: 1.8;
+  }
+  .diag-node.filled circle{ fill: var(--accent); stroke: var(--accent); }
+  .diag-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    fill: #A9C6D8;
+    letter-spacing: 0.04em;
+  }
+  .diag-dim{ stroke: var(--blueprint-line); stroke-width: 1; opacity:0.75; }
+  .diag-dim-text{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 10px;
+    fill: var(--blueprint-line);
+    letter-spacing: 0.05em;
+  }
+  .draw-in{
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: draw 1.8s ease forwards 0.2s;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  @media (prefers-reduced-motion: reduce){
+    .draw-in{ animation:none; stroke-dashoffset:0; }
+  }
+
+  /* ---------- SECTION HEADS ---------- */
+  .section{ padding: 92px 0; position:relative; }
+  .section.tight{ padding: 64px 0; }
+  .sec-head{
+    display:flex;
+    justify-content: space-between;
+    align-items:flex-end;
+    gap: 24px;
+    margin-bottom: 48px;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 20px;
+  }
+  .sec-head .eyebrow{ color: var(--accent-dim); margin-bottom: 10px; }
+  .eyebrow .dash-a{ width:22px; height:1px; background: var(--accent-dim); display:inline-block; }
+  .sec-head h2{ font-size: clamp(30px, 3.6vw, 44px); }
+  .sec-head p{
+    max-width: 40ch;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    margin:0;
+  }
+
+  /* ---------- PATH CARDS ---------- */
+  .paths-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px;
+    background: var(--ink);
+    border: 1.5px solid var(--ink);
+  }
+  .path-card{
+    background: var(--card-bg);
+    padding: 26px 22px 22px;
+    position:relative;
+    transition: background .15s ease;
+    text-decoration:none;
+    color: var(--ink);
+    display:flex;
+    flex-direction:column;
+    min-height: 210px;
+  }
+  .path-card:hover{ background: #FFFFFF; }
+  .path-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom: 18px;
+  }
+  .balloon{
+    width: 26px; height:26px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink:0;
+  }
+  .path-card:hover .balloon{ border-color: var(--accent); color: var(--accent); }
+  .path-icon{ width:28px; height:28px; color: var(--ink-soft); }
+  .path-card h3{
+    font-size: 21px;
+    text-transform: none;
+    font-weight: 700;
+    letter-spacing: 0;
+    margin-bottom: 8px;
+  }
+  .path-card p{
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin: 0 0 auto;
+  }
+  .path-tag{
+    margin-top: 18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .path-tag::before{ content:''; width:6px; height:6px; background: var(--accent); display:inline-block; }
+
+  /* ---------- PREVIEW / SAMPLE ROADMAP ---------- */
+  .preview-panel{
+    border: 1.5px solid var(--ink);
+    background: var(--card-bg);
+    padding: 8px;
+  }
+  .preview-inner{
+    border: 1px dashed var(--paper-line);
+    padding: 36px 32px 30px;
+  }
+  .preview-title-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom: 30px;
+    flex-wrap:wrap;
+    gap: 14px;
+  }
+  .preview-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+  }
+  .preview-title strong{ color: var(--ink); }
+  .legend{
+    display:flex; gap:20px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+  .legend span{ display:flex; align-items:center; gap:7px; }
+  .swatch{ width:16px; height:0; border-top: 2px solid var(--ink); }
+  .swatch.dash{ border-top-style: dashed; }
+
+  .flow{
+    display:grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 0 18px;
+    align-items:start;
+  }
+  .flow-col{ display:flex; flex-direction:column; gap:10px; }
+  .flow-col-head{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 4px;
+  }
+  .node{
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    padding: 10px 12px;
+    font-size: 13px;
+    display:flex;
+    align-items:center;
+    gap: 9px;
+  }
+  .node.optional{ border-style: dashed; color: var(--ink-soft); }
+  .node.done{ background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .node .box{
+    width: 13px; height:13px;
+    border: 1.5px solid currentColor;
+    flex-shrink:0;
+    position:relative;
+  }
+  .node.done .box::after{
+    content:'';
+    position:absolute; left:2px; top:-1px;
+    width:5px; height:8px;
+    border-right: 1.6px solid var(--paper);
+    border-bottom: 1.6px solid var(--paper);
+    transform: rotate(40deg);
+  }
+  .flow-arrow{
+    align-self:center;
+    color: var(--ink-soft);
+    display:flex; align-items:center; height: 100%;
+    padding-top: 40px;
+  }
+
+  /* ---------- NAMEPLATE / STATS ---------- */
+  .nameplate{
+    background: var(--ink);
+    color: var(--paper);
+    position:relative;
+    padding: 46px 40px;
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1.5px solid var(--ink);
+  }
+  .rivet{
+    position:absolute;
+    width:9px; height:9px;
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #B9BEC4, #6B7178 70%);
+  }
+  .rivet.r-tl{ top:14px; left:14px; }
+  .rivet.r-tr{ top:14px; right:14px; }
+  .rivet.r-bl{ bottom:14px; left:14px; }
+  .rivet.r-br{ bottom:14px; right:14px; }
+  .stat{
+    text-align:center;
+    padding: 0 14px;
+    border-left: 1px solid rgba(239,238,230,0.18);
+  }
+  .stat:first-child{ border-left:none; }
+  .stat .num{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight: 800;
+    font-size: 44px;
+    color: var(--paper);
+  }
+  .stat .num .accent-num{ color: var(--accent); }
+  .stat .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9FB2C2;
+    margin-top: 6px;
+  }
+
+  /* ---------- CTA BAND ---------- */
+  .cta-band{
+    text-align:center;
+    padding: 90px 32px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .cta-band h2{ font-size: clamp(30px,4vw,46px); margin-bottom: 18px; }
+  .cta-band p{ color: var(--ink-soft); font-size: 15.5px; line-height:1.6; margin-bottom: 30px; }
+  .cta-band .hero-actions{ justify-content:center; }
+
+  /* ---------- FOOTER / TITLE BLOCK ---------- */
+  footer{ border-top: 1.5px solid var(--ink); background: var(--card-bg); }
+  .tblock{
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .tblock-grid{
+    display:grid;
+    grid-template-columns: 2fr repeat(5,1fr);
+    border-left: 1.5px solid var(--ink);
+    border-top: 1.5px solid var(--ink);
+    margin-top: 40px;
+  }
+  .tblock-cell{
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    padding: 12px 14px;
+  }
+  .tblock-cell .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform:uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 5px;
+  }
+  .tblock-cell .v{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .footer-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding-top: 56px;
+    gap: 40px;
+    flex-wrap:wrap;
+  }
+  .footer-links{
+    display:flex;
+    gap: 60px;
+    flex-wrap:wrap;
+  }
+  .fcol h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform:uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 14px;
+    font-weight:600;
+  }
+  .fcol ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .fcol a{ text-decoration:none; font-size:14px; color:var(--ink); }
+  .fcol a:hover{ color: var(--accent); }
+  .footer-bottom{
+    padding: 22px 0 34px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    flex-wrap:wrap;
+    gap: 10px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 980px){
+    .hero{ grid-template-columns: 1fr; padding: 44px 28px 34px; }
+    .nav-links{ display:none; }
+    .paths-grid{ grid-template-columns: repeat(2,1fr); }
+    .flow{ grid-template-columns: 1fr; }
+    .flow-arrow{ transform: rotate(90deg); padding: 6px 0; height:auto; }
+    .nameplate{ grid-template-columns: repeat(2,1fr); gap: 26px 0; }
+    .stat:nth-child(3){ border-left:none; }
+    .tblock-grid{ grid-template-columns: repeat(2,1fr); }
+  }
+  @media (max-width: 560px){
+    .wrap, .tblock{ padding: 0 18px; }
+    .hero-outer{ padding: 24px 18px 0; }
+    .hero{ padding: 36px 20px 26px; }
+    .paths-grid{ grid-template-columns: 1fr; }
+    .nameplate{ grid-template-columns: 1fr; padding: 36px 24px; }
+    .stat{ border-left:none; border-top: 1px solid rgba(239,238,230,0.18); padding-top:18px; }
+    .stat:first-child{ border-top:none; padding-top:0; }
+    .tblock-grid{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="#" class="brand">
+      <svg class="brand-mark" viewBox="0 0 26 26" fill="none">
+        <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M13 7 L18 16 L8 16 Z" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">Datum</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#paths">Roadmaps</a></li>
+      <li><a href="#preview">Guides</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-ghost">Sign in</a>
+      <a href="#paths" class="btn btn-primary">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero-outer">
+  <div class="hero-frame">
+    <span class="crop tl"></span><span class="crop tr"></span>
+    <span class="crop bl"></span><span class="crop br"></span>
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dash"></span>Reference point for mechanical engineers</div>
+        <h1>Find your datum.<br>Build your <em>path.</em></h1>
+        <p class="lede">Community-built roadmaps for mechanical engineers — from first sketch to senior design review. Free, visual, and written by engineers who've actually shipped the part.</p>
+        <div class="hero-actions">
+          <a href="#paths" class="btn btn-primary">Explore roadmaps</a>
+          <a href="#" class="btn btn-ghost-inv">View on GitHub</a>
+        </div>
+      </div>
+
+      <div class="hero-diagram">
+        <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+          <!-- datum callout -->
+          <path class="diag-line draw-in" d="M60 128 V64" />
+          <rect x="46" y="40" width="28" height="24" fill="none" stroke="#8FC1DE" stroke-width="1.6"/>
+          <text x="60" y="56" text-anchor="middle" class="diag-dim-text" font-size="13" fill="#8FC1DE">A</text>
+          <path d="M60 64 L52 76 L68 76 Z" fill="#0F3355" stroke="#8FC1DE" stroke-width="1.6"/>
+
+          <!-- main path -->
+          <path class="diag-line draw-in" d="M60 140 H180 M180 140 H300 M300 140 H420 M420 140 L540 80 M420 140 L540 200" />
+
+          <g class="diag-node filled"><circle cx="60" cy="140" r="9"/></g>
+          <g class="diag-node"><circle cx="180" cy="140" r="9"/></g>
+          <g class="diag-node"><circle cx="300" cy="140" r="9"/></g>
+          <g class="diag-node"><circle cx="420" cy="140" r="9"/></g>
+          <g class="diag-node"><circle cx="540" cy="80" r="9"/></g>
+          <g class="diag-node"><circle cx="540" cy="200" r="9"/></g>
+
+          <text x="60" y="168" text-anchor="middle" class="diag-label">FUNDAMENTALS</text>
+          <text x="180" y="168" text-anchor="middle" class="diag-label">CAD</text>
+          <text x="300" y="168" text-anchor="middle" class="diag-label">MATERIALS</text>
+          <text x="420" y="168" text-anchor="middle" class="diag-label">ANALYSIS</text>
+          <text x="565" y="76" text-anchor="start" class="diag-label">DESIGN</text>
+          <text x="565" y="204" text-anchor="start" class="diag-label">MFG</text>
+
+          <!-- dimension line -->
+          <line class="diag-dim" x1="60" y1="228" x2="420" y2="228"/>
+          <line class="diag-dim" x1="60" y1="222" x2="60" y2="234"/>
+          <line class="diag-dim" x1="420" y1="222" x2="420" y2="234"/>
+          <text x="240" y="248" text-anchor="middle" class="diag-dim-text">5 STAGES · 24 CORE TOPICS</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="paths">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow"><span class="dash-a"></span>Role-based roadmaps</div>
+        <h2>Pick your specialty</h2>
+      </div>
+      <p>Eight catalog paths covering the discipline end to end. Each one is a living document — reviewed and revised by working engineers.</p>
+    </div>
+
+    <div class="paths-grid">
+
+      <a href="#" class="path-card">
+        <div class="path-top">
+          <svg class="path-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M9 21V9"/></svg>
+          <span class="balloon">1</span>
+        </div>
+        <h3>Design Engineer</h3>
+        <p>CAD fundamentals, GD&amp;T, DFM/DFA, and how to take a concept to a manufacturable part.</p>
+        <div class="path-tag">28 topics</div>
+      </a>
+
+      <a href="#" class="path-card">
+        <div class="path-top">
+          <svg class="path-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l6-14 4 8 3-5 3 11"/></svg>
+          <span class="balloon">2</span>
+        </div>
+        <h3>FEA &amp; Simulation</h3>
+        <p>Meshing, boundary conditions, and how to trust — or distrust — your stress plots.</p>
+        <div class="path-tag">22 topics</div>
+      </a>
+
+      <a href="#" class="path-card">
+        <div class="path-top">
+          <svg class="path-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+          <span class="balloon">3</span>
+        </div>
+        <h3>Manufacturing Engineer</h3>
+        <p>CNC, casting, injection molding, and process selection for cost and volume.</p>
+        <div class="path-tag">25 topics</div>
+      </a>
+
+      <a href="#" class="path-card">
+        <div class="path-top">
+          <svg class="path-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="7" width="16" height="10" rx="1"/><path d="M8 7V5h8v2M8 21h8"/></svg>
+          <span class="balloon">4</span>
+        </div>
+        <h3>Automotive Engineer</h3>
+        <p>Powertrain, chassis dynamics, and the standards that govern road-going hardware.</p>
+        <div class="path-tag">26 topics</div>
+      </a>
+
+      <a href="#" class="path-card">
+        <div class="path-top">
+          <svg class="path-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="8" width="14" height="10" rx="2"/><path d="M9 8V6a3 3 0 016 0v2M9 13h.01M15 13h.01"/></svg>
+          <span class="balloon">5</span>
+        </div>
+        <h3>Robotics &amp; Mechatronics</h3>
+        <p>Actuators, sensors, control loops, and the electrical side every mech engineer needs.</p>
+        <div class="path-tag">24 topics</div>
+      </a>
+
+      <a href="#" class="path-card">
+        <div class="path-top">
+          <svg class="path-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="4"/></svg>
+          <span class="balloon">6</span>
+        </div>
+        <h3>HVAC Engineer</h3>
+        <p>Load calculations, ductwork, refrigeration cycles, and building systems design.</p>
+        <div class="path-tag">19 topics</div>
+      </a>
+
+      <a href="#" class="path-card">
+        <div class="path-top">
+          <svg class="path-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l9-9 9 9M6 10v10h12V10"/></svg>
+          <span class="balloon">7</span>
+        </div>
+        <h3>Aerospace Engineer</h3>
+        <p>Aerodynamics, structures, and the extra rigor that flight-critical parts demand.</p>
+        <div class="path-tag">27 topics</div>
+      </a>
+
+      <a href="#" class="path-card">
+        <div class="path-top">
+          <svg class="path-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span class="balloon">8</span>
+        </div>
+        <h3>Quality Engineer</h3>
+        <p>SPC, Six Sigma, root-cause analysis, and inspection planning that catches problems early.</p>
+        <div class="path-tag">18 topics</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="preview">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow"><span class="dash-a"></span>Inside a roadmap</div>
+        <h2>What you'll actually work through</h2>
+      </div>
+      <p>An excerpt from the Design Engineer roadmap. Check off topics as you go — dashed nodes are optional depth, not required steps.</p>
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-inner">
+        <div class="preview-title-row">
+          <div class="preview-title">DRAWING <strong>DE-01</strong> — MECHANICAL DESIGN ENGINEER, STAGE 1–3</div>
+          <div class="legend">
+            <span><span class="swatch"></span>Core</span>
+            <span><span class="swatch dash"></span>Optional</span>
+          </div>
+        </div>
+
+        <div class="flow">
+          <div class="flow-col">
+            <div class="flow-col-head">Foundations</div>
+            <div class="node done"><span class="box"></span>Statics &amp; strength of materials</div>
+            <div class="node done"><span class="box"></span>Engineering drawing standards</div>
+            <div class="node"><span class="box"></span>Materials &amp; properties</div>
+            <div class="node optional"><span class="box"></span>Manufacturing overview</div>
+          </div>
+
+          <div class="flow-arrow">
+            <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><path d="M0 7h19M13 1l7 6-7 6" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+
+          <div class="flow-col">
+            <div class="flow-col-head">CAD &amp; GD&amp;T</div>
+            <div class="node"><span class="box"></span>Parametric solid modeling</div>
+            <div class="node"><span class="box"></span>Assembly &amp; mating constraints</div>
+            <div class="node"><span class="box"></span>GD&amp;T fundamentals</div>
+            <div class="node optional"><span class="box"></span>Surfacing &amp; sheet metal</div>
+          </div>
+
+          <div class="flow-arrow">
+            <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><path d="M0 7h19M13 1l7 6-7 6" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+
+          <div class="flow-col">
+            <div class="flow-col-head">Design for X</div>
+            <div class="node"><span class="box"></span>Design for manufacturing</div>
+            <div class="node"><span class="box"></span>Tolerance stack-up analysis</div>
+            <div class="node optional"><span class="box"></span>Design for assembly</div>
+            <div class="node optional"><span class="box"></span>Cost estimation basics</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="nameplate">
+      <span class="rivet r-tl"></span><span class="rivet r-tr"></span>
+      <span class="rivet r-bl"></span><span class="rivet r-br"></span>
+      <div class="stat">
+        <div class="num">8</div>
+        <div class="label">Role roadmaps</div>
+      </div>
+      <div class="stat">
+        <div class="num">190<span class="accent-num">+</span></div>
+        <div class="label">Topics mapped</div>
+      </div>
+      <div class="stat">
+        <div class="num">40<span class="accent-num">K</span></div>
+        <div class="label">Members</div>
+      </div>
+      <div class="stat">
+        <div class="num">120<span class="accent-num">+</span></div>
+        <div class="label">Contributors</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="community">
+  <div class="eyebrow" style="justify-content:center; color:var(--accent-dim);"><span class="dash-a"></span>Open source<span class="dash-a"></span></div>
+  <h2 style="margin-top:14px;">Every roadmap is written by engineers who've built the thing</h2>
+  <p>Datum is free and community-maintained. Found a gap, an outdated standard, or a better sequence? Open a pull request — no permission needed.</p>
+  <div class="hero-actions">
+    <a href="#" class="btn btn-primary" style="border-color:var(--ink); box-shadow:3px 3px 0 var(--ink);">Contribute on GitHub</a>
+    <a href="#" class="btn btn-ghost">Join the community</a>
+  </div>
+</section>
+
+<footer>
+  <div class="tblock">
+    <div class="footer-top">
+      <div>
+        <a href="#" class="brand">
+          <svg class="brand-mark" viewBox="0 0 26 26" fill="none">
+            <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M13 7 L18 16 L8 16 Z" fill="currentColor"/>
+          </svg>
+          <span class="brand-word">Datum</span>
+        </a>
+        <p style="max-width:32ch; color:var(--ink-soft); font-size:13.5px; margin-top:14px; line-height:1.5;">Reference roadmaps for mechanical engineers, built in the open.</p>
+      </div>
+      <div class="footer-links">
+        <div class="fcol">
+          <h4>Roadmaps</h4>
+          <ul>
+            <li><a href="#">Design Engineer</a></li>
+            <li><a href="#">FEA &amp; Simulation</a></li>
+            <li><a href="#">Manufacturing</a></li>
+            <li><a href="#">All roadmaps</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Guides</a></li>
+            <li><a href="#">Project ideas</a></li>
+            <li><a href="#">Best practices</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">Discord</a></li>
+            <li><a href="#">About</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tblock-grid">
+      <div class="tblock-cell">
+        <div class="k">Title</div>
+        <div class="v">Datum — ME Roadmaps</div>
+      </div>
+      <div class="tblock-cell">
+        <div class="k">Scale</div>
+        <div class="v">NTS</div>
+      </div>
+      <div class="tblock-cell">
+        <div class="k">Sheet</div>
+        <div class="v">1 of 1</div>
+      </div>
+      <div class="tblock-cell">
+        <div class="k">Rev</div>
+        <div class="v">A</div>
+      </div>
+      <div class="tblock-cell">
+        <div class="k">Units</div>
+        <div class="v">Free</div>
+      </div>
+      <div class="tblock-cell">
+        <div class="k">Status</div>
+        <div class="v">Active</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 DATUM. COMMUNITY-BUILT, OPEN SOURCE.</span>
+      <span>TERMS · PRIVACY</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
